@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="kk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aqkol Hub — IT-сообщество молодежи Акколя</title>
-  <meta name="description" content="Aqkol Hub — единое пространство для стартового карьерного роста, производственной практики и развития IT-инициатив молодежи Акколя.">
+  <title data-i18n="meta.title">Aqkol Hub — Ақкөл жастарының IT-қауымдастығы</title>
+  <meta name="description" data-i18n-content="meta.desc" content="Aqkol Hub — Ақкөл жастарының мансабын бастауға, өндірістік практикадан өтуге және IT-бастамаларын дамытуға арналған біртұтас кеңістік.">
   <meta name="theme-color" content="#05070d">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -30,19 +30,23 @@
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <header class="nav" id="top">
-  <a href="#hero" class="nav__brand" data-scroll aria-label="Aqkol Hub — на главную">
+  <a href="#hero" class="nav__brand" data-scroll data-i18n-aria="nav.home" aria-label="Aqkol Hub — басты бетке">
     <img src="assets/img/logo-light.svg" alt="" width="26" height="26">
     <span>Aqkol&nbsp;Hub</span>
   </a>
-  <nav class="nav__links" id="navLinks" aria-label="Основная навигация">
-    <a href="#about" data-scroll>О нас</a>
-    <a href="#goals" data-scroll>Цели</a>
-    <a href="#events" data-scroll>Мероприятия</a>
-    <a href="#career" data-scroll>Карьера</a>
-    <a href="#partners" data-scroll>Партнерство</a>
+  <nav class="nav__links" id="navLinks" data-i18n-aria="nav.label" aria-label="Негізгі навигация">
+    <a href="#about" data-scroll data-i18n="nav.about">Біз туралы</a>
+    <a href="#goals" data-scroll data-i18n="nav.goals">Мақсаттар</a>
+    <a href="#events" data-scroll data-i18n="nav.events">Іс-шаралар</a>
+    <a href="#career" data-scroll data-i18n="nav.career">Мансап</a>
+    <a href="#partners" data-scroll data-i18n="nav.partners">Серіктестік</a>
   </nav>
-  <a href="#join" class="nav__cta magnetic" data-scroll><span>Вступить</span></a>
-  <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  <div class="lang" data-i18n-aria="nav.lang" role="group" aria-label="Тіл">
+    <button type="button" class="lang__btn" data-set-lang="kk" aria-pressed="true">Қаз</button>
+    <button type="button" class="lang__btn" data-set-lang="ru" aria-pressed="false">Рус</button>
+  </div>
+  <a href="#join" class="nav__cta magnetic" data-scroll><span data-i18n="nav.join">Қосылу</span></a>
+  <button class="nav__burger" id="burger" data-i18n-aria="nav.menu" aria-label="Мәзір" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
 </header>
 
 <main>
@@ -52,66 +56,66 @@
     <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
     <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero__content">
-      <p class="tag hero__tag"><span class="pulse"></span>Акколь · Smart City · 2026</p>
+      <p class="tag hero__tag"><span class="pulse"></span><span data-i18n="hero.tag">Ақкөл · Smart City · 2026</span></p>
       <h1 class="hero__title">
-        <span class="line"><span data-split>Точка старта</span></span>
-        <span class="line"><span data-split class="grad-text">IT-карьеры</span></span>
-        <span class="line"><span data-split>в&nbsp;Акколе</span></span>
+        <span class="line"><span data-split data-i18n="hero.l1">Ақкөлдегі</span></span>
+        <span class="line"><span data-split class="grad-text" data-i18n="hero.l2">IT-мансап</span></span>
+        <span class="line"><span data-split data-i18n="hero.l3">бастауы</span></span>
       </h1>
-      <p class="hero__lead" data-fade>Aqkol Hub — единое пространство притяжения для стартового карьерного роста, производственной практики и развития IT-инициатив молодежи.</p>
+      <p class="hero__lead" data-fade data-i18n="hero.lead">Aqkol Hub — жастардың мансабын бастауға, өндірістік практикадан өтуге және IT-бастамаларын дамытуға арналған біртұтас тарту кеңістігі.</p>
       <div class="hero__actions" data-fade>
-        <a href="#join" class="btn btn--primary magnetic" data-scroll><span>Присоединиться</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#events" class="btn btn--glass magnetic" data-scroll><span>Мероприятия</span></a>
+        <a href="#join" class="btn btn--primary magnetic" data-scroll><span data-i18n="hero.join">Қосылу</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#events" class="btn btn--glass magnetic" data-scroll><span data-i18n="hero.events">Іс-шаралар</span></a>
       </div>
     </div>
-    <a href="#manifest" class="scroll-hint" data-scroll aria-label="Листать вниз"><span></span>scroll</a>
+    <a href="#manifest" class="scroll-hint" data-scroll data-i18n-aria="hero.down" aria-label="Төмен айналдыру"><span></span>scroll</a>
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Практика</span><b>✦</b><span>Стажировки</span><b>✦</b><span>Менторство</span><b>✦</b><span>Нейросети</span><b>✦</b><span>Программирование</span><b>✦</b><span>Стартапы</span><b>✦</b><span>Хакатоны</span><b>✦</b>
-        <span>Практика</span><b>✦</b><span>Стажировки</span><b>✦</b><span>Менторство</span><b>✦</b><span>Нейросети</span><b>✦</b><span>Программирование</span><b>✦</b><span>Стартапы</span><b>✦</b><span>Хакатоны</span><b>✦</b>
+        <span data-i18n="mq.1">Практика</span><b>✦</b><span data-i18n="mq.2">Тағылымдама</span><b>✦</b><span data-i18n="mq.3">Тәлімгерлік</span><b>✦</b><span data-i18n="mq.4">Нейрожелілер</span><b>✦</b><span data-i18n="mq.5">Бағдарламалау</span><b>✦</b><span data-i18n="mq.6">Стартаптар</span><b>✦</b><span data-i18n="mq.7">Хакатондар</span><b>✦</b>
+        <span data-i18n="mq.1">Практика</span><b>✦</b><span data-i18n="mq.2">Тағылымдама</span><b>✦</b><span data-i18n="mq.3">Тәлімгерлік</span><b>✦</b><span data-i18n="mq.4">Нейрожелілер</span><b>✦</b><span data-i18n="mq.5">Бағдарламалау</span><b>✦</b><span data-i18n="mq.6">Стартаптар</span><b>✦</b><span data-i18n="mq.7">Хакатондар</span><b>✦</b>
       </div>
     </div>
   </section>
 
   <!-- MANIFEST -->
   <section class="manifest" id="manifest">
-    <p class="tag">// Концепция и миссия</p>
-    <p class="manifest__text" data-words>Мы создаем место, где молодежь Акколя начинает карьеру: проходит практику, учится у наставников, запускает свои IT-проекты и остается строить будущее родного города.</p>
+    <p class="tag" data-i18n="manifest.tag">// Тұжырымдама және миссия</p>
+    <p class="manifest__text" data-words data-i18n="manifest.text">Біз Ақкөл жастары мансабын бастайтын орын жасаймыз: олар практикадан өтеді, тәлімгерлерден үйренеді, өз IT-жобаларын іске қосады және туған қаласының болашағын құруға қалады.</p>
   </section>
 
   <!-- WHY AKKOL — bento -->
   <section class="section" id="about">
     <div class="wrap">
       <div class="head">
-        <p class="tag">01 — Почему Акколь</p>
-        <h2 class="h2" data-reveal>Город, который<br><span class="grad-text">уже в будущем</span></h2>
+        <p class="tag" data-i18n="about.tag">01 — Неліктен Ақкөл</p>
+        <h2 class="h2" data-reveal data-i18n-html="about.title">Қазірдің өзінде<br><span class="grad-text">болашақтағы қала</span></h2>
       </div>
       <div class="bento">
         <article class="glass bento__a spot" data-card>
           <span class="icon-badge"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
-          <h3>Smart City статус</h3>
-          <p>Акколь — первый «умный город» Казахстана с готовой технологической инфраструктурой.</p>
+          <h3 data-i18n="about.smart">Smart City мәртебесі</h3>
+          <p data-i18n="about.smartP">Ақкөл — дайын технологиялық инфрақұрылымы бар Қазақстанның алғашқы «ақылды қаласы».</p>
           <span class="bento__big">#1</span>
         </article>
         <figure class="bento__photo" data-card>
-          <img src="assets/img/practice.jpg" alt="Команда Aqkol Hub на мероприятии Pizza Pitch" loading="lazy" data-parallax>
-          <figcaption>Практика с первого дня</figcaption>
+          <img src="assets/img/practice.jpg" data-i18n-alt="about.photoAlt" alt="Aqkol Hub командасы Pizza Pitch іс-шарасында" loading="lazy" data-parallax>
+          <figcaption data-i18n="about.photoCap">Алғашқы күннен практика</figcaption>
         </figure>
         <article class="glass spot" data-card>
           <span class="icon-badge"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9M14 8h6v6"/></svg></span>
-          <h3>Центр карьерного роста</h3>
-          <p>Точка, где молодежь стартует карьеру, проходит практику и получает реальный опыт.</p>
+          <h3 data-i18n="about.career">Мансаптық өсу орталығы</h3>
+          <p data-i18n="about.careerP">Жастар мансабын бастайтын, практикадан өтіп, нақты тәжірибе алатын орын.</p>
         </article>
         <article class="glass spot" data-card>
           <span class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></span>
-          <h3>Кадровый потенциал</h3>
-          <p>Условия для локального трудоустройства и предотвращение оттока талантов.</p>
+          <h3 data-i18n="about.talent">Кадрлық әлеует</h3>
+          <p data-i18n="about.talentP">Жергілікті жұмысқа орналасу жағдайы және таланттардың кетуін тежеу.</p>
         </article>
         <article class="glass bento__wide spot" data-card>
           <span class="icon-badge"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg></span>
           <div>
-            <h3>Практические навыки</h3>
-            <p>Обучение нейросетям, программированию и запуску собственных проектов.</p>
+            <h3 data-i18n="about.skills">Практикалық дағдылар</h3>
+            <p data-i18n="about.skillsP">Нейрожелілерге, бағдарламалауға және өз жобаларын іске қосуға үйрету.</p>
           </div>
           <div class="chips"><span>Claude Code</span><span>Cursor</span><span>Android dev.</span><span>iOS dev.</span><span>AI</span><span>Python</span><span>Web</span><span>No-code</span><span>Pitch</span></div>
         </article>
@@ -123,15 +127,15 @@
   <section class="section goals" id="goals">
     <div class="wrap goals__grid">
       <div class="goals__sticky">
-        <p class="tag">02 — Цели и задачи</p>
-        <h2 class="h2" data-reveal>Что мы<br><span class="grad-text">делаем</span></h2>
-        <p class="muted">Три главные цели и три ключевые задачи, на которых построен проект.</p>
+        <p class="tag" data-i18n="goals.tag">02 — Мақсаттар мен міндеттер</p>
+        <h2 class="h2" data-reveal data-i18n-html="goals.title">Біз<br><span class="grad-text">не істейміз</span></h2>
+        <p class="muted" data-i18n="goals.lead">Жоба осы үш басты мақсат пен үш негізгі міндетке сүйенеді.</p>
       </div>
       <div class="goals__list">
-        <p class="goals__label">◎ Главные цели</p>
+        <p class="goals__label" data-i18n="goals.main">◎ Басты мақсаттар</p>
         <article class="goal glass spot" data-card>
           <span class="goal__n">01</span>
-          <div><h3>Карьерный старт</h3><p>Площадка для прохождения практики, стажировок и старта карьеры молодежи.</p></div>
+          <div><h3 data-i18n="g1.t">Мансаптық старт</h3><p data-i18n="g1.p">Жастардың практикадан, тағылымдамадан өтіп, мансабын бастайтын алаңы.</p></div>
           <svg class="goal__art" viewBox="0 0 80 80" aria-hidden="true">
             <circle class="soft" cx="40" cy="40" r="32"/>
             <path d="M40 14c8 8 12 18 12 28l-8 6H36l-8-6c0-10 4-20 12-28z"/>
@@ -143,7 +147,7 @@
         </article>
         <article class="goal glass spot" data-card>
           <span class="goal__n">02</span>
-          <div><h3>Вовлечение молодежи</h3><p>Привлечение школьников и студентов в перспективные цифровые технологии.</p></div>
+          <div><h3 data-i18n="g2.t">Жастарды тарту</h3><p data-i18n="g2.p">Оқушылар мен студенттерді перспективалы цифрлық технологияларға тарту.</p></div>
           <svg class="goal__art" viewBox="0 0 80 80" aria-hidden="true">
             <circle class="soft" cx="40" cy="42" r="32"/>
             <circle cx="28" cy="30" r="5.5"/>
@@ -155,7 +159,7 @@
         </article>
         <article class="goal glass spot" data-card>
           <span class="goal__n">03</span>
-          <div><h3>Центр притяжения</h3><p>Современная локация для развития навыков и обмена опытом.</p></div>
+          <div><h3 data-i18n="g3.t">Тарту орталығы</h3><p data-i18n="g3.p">Дағды дамыту мен тәжірибе алмасуға арналған заманауи орын.</p></div>
           <svg class="goal__art" viewBox="0 0 80 80" aria-hidden="true">
             <circle class="soft" cx="40" cy="40" r="32"/>
             <circle cx="40" cy="40" r="6"/>
@@ -166,10 +170,10 @@
             <circle class="vio" cx="52" cy="16" r="2.2" fill="currentColor" stroke="none"/>
           </svg>
         </article>
-        <p class="goals__label">☰ Ключевые задачи</p>
+        <p class="goals__label" data-i18n="goals.tasks">☰ Негізгі міндеттер</p>
         <article class="goal glass spot" data-card>
           <span class="goal__n">04</span>
-          <div><h3>Практика и менторство</h3><p>Организация стажировок и сопровождение опытными IT-наставниками.</p></div>
+          <div><h3 data-i18n="g4.t">Практика және тәлімгерлік</h3><p data-i18n="g4.p">Тағылымдама ұйымдастыру және тәжірибелі IT-тәлімгерлердің сүйемелдеуі.</p></div>
           <svg class="goal__art" viewBox="0 0 80 80" aria-hidden="true">
             <circle class="soft" cx="40" cy="42" r="32"/>
             <circle cx="26" cy="26" r="6"/>
@@ -181,7 +185,7 @@
         </article>
         <article class="goal glass spot" data-card>
           <span class="goal__n">05</span>
-          <div><h3>Информирование и акселерация</h3><p>Обучение работе с грантами, конкурсами и реальными бизнес-акселераторами.</p></div>
+          <div><h3 data-i18n="g5.t">Ақпарат және акселерация</h3><p data-i18n="g5.p">Гранттармен, байқаулармен және нақты бизнес-акселераторлармен жұмыс істеуге үйрету.</p></div>
           <svg class="goal__art" viewBox="0 0 80 80" aria-hidden="true">
             <circle class="soft" cx="40" cy="42" r="32"/>
             <path d="M14 26h22l7 7v26H14z"/>
@@ -192,7 +196,7 @@
         </article>
         <article class="goal glass spot" data-card>
           <span class="goal__n">06</span>
-          <div><h3>Мост с работодателями</h3><p>Соединение активных ребят с региональными и республиканскими IT-компаниями.</p></div>
+          <div><h3 data-i18n="g6.t">Жұмыс берушілермен көпір</h3><p data-i18n="g6.p">Белсенді жастарды өңірлік және республикалық IT-компаниялармен байланыстыру.</p></div>
           <svg class="goal__art" viewBox="0 0 80 80" aria-hidden="true">
             <circle class="soft" cx="40" cy="42" r="32"/>
             <circle cx="16" cy="32" r="5"/>
@@ -209,12 +213,12 @@
   </section>
 
   <!-- SPACE — full-bleed parallax band -->
-  <section class="space" aria-label="Пространство хаба">
-    <div class="space__img"><img src="assets/img/coworking.jpg" alt="Светлый коворкинг с рабочими местами" loading="lazy"></div>
+  <section class="space" data-i18n-aria="space.label" aria-label="Хаб кеңістігі">
+    <div class="space__img"><img src="assets/img/coworking.jpg" data-i18n-alt="space.alt" alt="Жұмыс орындары бар жарық коворкинг" loading="lazy"></div>
     <div class="space__content">
-      <p class="tag">Пространство</p>
-      <p class="space__title">Открыто <span class="grad-text">7 дней</span><br>в неделю</p>
-      <p class="space__sub">Коворкинг, воркшопы, хакатоны и менторские сессии — в одном месте.</p>
+      <p class="tag" data-i18n="space.tag">Кеңістік</p>
+      <p class="space__title" data-i18n-html="space.title">Аптасына <span class="grad-text">7 күн</span><br>ашық</p>
+      <p class="space__sub" data-i18n="space.sub">Коворкинг, воркшоп, хакатон және тәлімгерлік сессиялар — бір жерде.</p>
     </div>
   </section>
 
@@ -222,31 +226,31 @@
   <section class="hscroll" id="events">
     <div class="hscroll__track">
       <div class="hscroll__intro">
-        <p class="tag">03 — План работ на 1-й месяц</p>
-        <h2 class="h2">Мероприятия<br><span class="grad-text">первого месяца</span></h2>
-        <p class="muted">Первые практические шаги по запуску активностей, сбору запросов молодежи и выстраиванию системы практик.</p>
-        <p class="hscroll__hint">Листайте <span>→</span></p>
+        <p class="tag" data-i18n="events.tag">03 — Алғашқы айдың жұмыс жоспары</p>
+        <h2 class="h2" data-i18n-html="events.title">Алғашқы айдың<br><span class="grad-text">іс-шаралары</span></h2>
+        <p class="muted" data-i18n="events.lead">Белсенділікті іске қосу, жастар сұранысын жинау және практика жүйесін құру жолындағы алғашқы қадамдар.</p>
+        <p class="hscroll__hint"><span data-i18n="events.hint">Айналдырыңыз</span> <span>→</span></p>
       </div>
       <article class="event glass spot">
-        <div class="event__media"><img src="assets/img/mentoring.jpg?v=3" alt="Участники встречи за столом с ноутбуками" loading="lazy"></div>
-        <div class="event__top"><span class="event__num">01</span><span class="pill">Школьники · студенты</span></div>
-        <h3>Встреча:<br>Карьера в IT</h3>
-        <p>Диалог с молодежью и студентами: презентация программы практик, вариантов стажировок и траекторий карьерного роста в городе.</p>
+        <div class="event__media"><img src="assets/img/mentoring.jpg?v=3" data-i18n-alt="e1.alt" alt="Кездесуге қатысушылар ноутбуктері бар үстел басында" loading="lazy"></div>
+        <div class="event__top"><span class="event__num">01</span><span class="pill" data-i18n="e1.pill">Оқушылар · студенттер</span></div>
+        <h3 data-i18n-html="e1.title">Кездесу:<br>IT-мансап</h3>
+        <p data-i18n="e1.p">Жастармен және студенттермен диалог: практика бағдарламасы, тағылымдама нұсқалары және қаладағы мансаптық өсу бағыттары.</p>
       </article>
       <article class="event glass spot">
-        <div class="event__media"><img src="assets/img/teachers.jpg?v=2" alt="Преподаватель ведет занятие, участники работают за ноутбуками" loading="lazy"></div>
-        <div class="event__top"><span class="event__num">02</span><span class="pill">Педагоги</span></div>
-        <h3>Круглый стол<br>с учителями</h3>
-        <p>Встреча с преподавателями информатики и колледжей для интеграции учебных практических программ с базой хаба.</p>
+        <div class="event__media"><img src="assets/img/teachers.jpg?v=2" data-i18n-alt="e2.alt" alt="Оқытушы сабақ өткізеді, қатысушылар ноутбукпен жұмыс істейді" loading="lazy"></div>
+        <div class="event__top"><span class="event__num">02</span><span class="pill" data-i18n="e2.pill">Педагогтер</span></div>
+        <h3 data-i18n-html="e2.title">Мұғалімдермен<br>дөңгелек үстел</h3>
+        <p data-i18n="e2.p">Информатика мұғалімдері және колледж оқытушыларымен оқу практикасын хаб базасына кіріктіру үшін кездесу.</p>
       </article>
       <article class="event glass spot">
-        <div class="event__media"><img src="assets/img/parents.jpg" alt="Взрослые занимаются с детьми в классе" loading="lazy"></div>
-        <div class="event__top"><span class="event__num">03</span><span class="pill">Родители</span></div>
-        <h3>Семинар<br>для родителей</h3>
-        <p>Знакомство родителей с востребованными профессиями будущего, стажировками и карьерными перспективами их детей.</p>
+        <div class="event__media"><img src="assets/img/parents.jpg" data-i18n-alt="e3.alt" alt="Ересектер балалармен сыныпта айналысып жатыр" loading="lazy"></div>
+        <div class="event__top"><span class="event__num">03</span><span class="pill" data-i18n="e3.pill">Ата-аналар</span></div>
+        <h3 data-i18n-html="e3.title">Ата-аналарға<br>арналған семинар</h3>
+        <p data-i18n="e3.p">Ата-аналарды болашақтың сұранысқа ие мамандықтарымен, тағылымдамамен және балаларының мансаптық мүмкіндіктерімен таныстыру.</p>
       </article>
       <div class="hscroll__end">
-        <p class="h2 grad-text">и это<br>только<br>начало</p>
+        <p class="h2 grad-text" data-i18n-html="events.end">бұл<br>тек<br>бастамасы</p>
       </div>
     </div>
   </section>
@@ -256,21 +260,21 @@
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="tag">04 — Карьера и формат работы</p>
-          <h2 class="h2" data-reveal>Центр<br><span class="grad-text">карьерного старта</span></h2>
+          <p class="tag" data-i18n="career.tag">04 — Мансап және жұмыс форматы</p>
+          <h2 class="h2" data-reveal data-i18n-html="career.title">Мансаптық<br><span class="grad-text">старт орталығы</span></h2>
         </div>
-        <p class="muted" data-fade>Aqkol Hub выполняет роль практического инкубатора. Молодежь проходит здесь учебную и производственную практику, работает над реальными проектами и формирует свое портфолио.</p>
+        <p class="muted" data-fade data-i18n="career.lead">Aqkol Hub практикалық инкубатор рөлін атқарады. Жастар мұнда оқу және өндірістік практикадан өтеді, нақты жобалармен жұмыс істейді және портфолиосын қалыптастырады.</p>
       </div>
       <figure class="career__media" id="careerMedia">
-        <img src="assets/img/hackathon.jpg" alt="Участники хакатона работают ночью за ноутбуками в неоновом свете" loading="lazy">
-        <figcaption>Благодаря регулярным воркшопам, стажировкам и командным хакатонам каждый участник делает уверенный шаг в профессию.</figcaption>
+        <img src="assets/img/hackathon.jpg" data-i18n-alt="career.alt" alt="Хакатон қатысушылары түнде неон жарығында ноутбукпен жұмыс істейді" loading="lazy">
+        <figcaption data-i18n="career.cap">Тұрақты воркшоптар, тағылымдамалар және командалық хакатондар арқылы әр қатысушы мамандыққа сенімді қадам жасайды.</figcaption>
       </figure>
       <ol class="path">
         <li class="path__line" aria-hidden="true"><span id="pathFill"></span></li>
-        <li class="path__step"><span class="path__dot"></span><b>01</b><h3>Воркшопы</h3><p>Регулярные практические занятия</p></li>
-        <li class="path__step"><span class="path__dot"></span><b>02</b><h3>Практика</h3><p>Учебная и производственная</p></li>
-        <li class="path__step"><span class="path__dot"></span><b>03</b><h3>Хакатоны</h3><p>Командная работа над задачами</p></li>
-        <li class="path__step"><span class="path__dot"></span><b>04</b><h3>Портфолио</h3><p>Реальные проекты → первая работа</p></li>
+        <li class="path__step"><span class="path__dot"></span><b>01</b><h3 data-i18n="path.1t">Воркшоптар</h3><p data-i18n="path.1p">Тұрақты практикалық сабақтар</p></li>
+        <li class="path__step"><span class="path__dot"></span><b>02</b><h3 data-i18n="path.2t">Практика</h3><p data-i18n="path.2p">Оқу және өндірістік</p></li>
+        <li class="path__step"><span class="path__dot"></span><b>03</b><h3 data-i18n="path.3t">Хакатондар</h3><p data-i18n="path.3p">Тапсырмалармен командалық жұмыс</p></li>
+        <li class="path__step"><span class="path__dot"></span><b>04</b><h3 data-i18n="path.4t">Портфолио</h3><p data-i18n="path.4p">Нақты жобалар → алғашқы жұмыс</p></li>
       </ol>
     </div>
   </section>
@@ -279,39 +283,39 @@
   <section class="section" id="partners">
     <div class="wrap">
       <div class="head">
-        <p class="tag">05 — Матрица взаимодействия</p>
-        <h2 class="h2" data-reveal>Хаб × Акимат =<br><span class="grad-text">результат для города</span></h2>
+        <p class="tag" data-i18n="mx.tag">05 — Өзара іс-қимыл матрицасы</p>
+        <h2 class="h2" data-reveal data-i18n-html="mx.title">Хаб &amp; Әкімдік =<br><span class="grad-text">қала үшін нәтиже</span></h2>
       </div>
-      <div class="matrix" role="table" aria-label="Матрица взаимодействия Aqkol Hub и Акимата">
+      <div class="matrix" role="table" data-i18n-aria="mx.aria" aria-label="Aqkol Hub пен Әкімдіктің өзара іс-қимыл матрицасы">
         <div class="matrix__row matrix__row--head" role="row">
-          <div role="columnheader">Направление</div>
-          <div role="columnheader">Вклад команды Aqkol Hub</div>
-          <div role="columnheader">Запрос к Акимату</div>
-          <div role="columnheader">Результат для города</div>
+          <div role="columnheader" data-i18n="mx.h1">Бағыт</div>
+          <div role="columnheader" data-i18n="mx.h2">Aqkol Hub командасының үлесі</div>
+          <div role="columnheader" data-i18n="mx.h3">Әкімдікке сұраныс</div>
+          <div role="columnheader" data-i18n="mx.h4">Қала үшін нәтиже</div>
         </div>
         <div class="matrix__row" role="row" data-row>
-          <div role="rowheader"><span class="matrix__i">01</span>Инфраструктура</div>
-          <div role="cell" data-label="Вклад команды">Организация процессов и коворкинга</div>
-          <div role="cell" data-label="Запрос к Акимату">Помещение (7 дней в неделю)</div>
-          <div role="cell" data-label="Результат" class="matrix__res">Современное молодежное пространство</div>
+          <div role="rowheader"><span class="matrix__i">01</span><span data-i18n="mx.r1">Инфрақұрылым</span></div>
+          <div role="cell" data-i18n="mx.r1a" data-i18n-label="mx.l1" data-label="Команда үлесі">Процестер мен коворкингті ұйымдастыру</div>
+          <div role="cell" data-i18n="mx.r1b" data-i18n-label="mx.l2" data-label="Әкімдікке сұраныс">Үй-жай (аптасына 7 күн)</div>
+          <div role="cell" data-i18n="mx.r1c" data-i18n-label="mx.l3" data-label="Нәтиже" class="matrix__res">Заманауи жастар кеңістігі</div>
         </div>
         <div class="matrix__row" role="row" data-row>
-          <div role="rowheader"><span class="matrix__i">02</span>Практика и карьера</div>
-          <div role="cell" data-label="Вклад команды">Организация стажировок и практики</div>
-          <div role="cell" data-label="Запрос к Акимату">Координация с колледжами и школами</div>
-          <div role="cell" data-label="Результат" class="matrix__res">Первое рабочее место для молодежи</div>
+          <div role="rowheader"><span class="matrix__i">02</span><span data-i18n="mx.r2">Практика және мансап</span></div>
+          <div role="cell" data-i18n="mx.r2a" data-i18n-label="mx.l1" data-label="Команда үлесі">Тағылымдама мен практиканы ұйымдастыру</div>
+          <div role="cell" data-i18n="mx.r2b" data-i18n-label="mx.l2" data-label="Әкімдікке сұраныс">Колледждер және мектептермен үйлестіру</div>
+          <div role="cell" data-i18n="mx.r2c" data-i18n-label="mx.l3" data-label="Нәтиже" class="matrix__res">Жастар үшін алғашқы жұмыс орны</div>
         </div>
         <div class="matrix__row" role="row" data-row>
-          <div role="rowheader"><span class="matrix__i">03</span>Освещение</div>
-          <div role="cell" data-label="Вклад команды">Генерация контента и анонсы</div>
-          <div role="cell" data-label="Запрос к Акимату">Публикации в официальных СМИ</div>
-          <div role="cell" data-label="Результат" class="matrix__res">Популяризация IT-профессий</div>
+          <div role="rowheader"><span class="matrix__i">03</span><span data-i18n="mx.r3">Жариялау</span></div>
+          <div role="cell" data-i18n="mx.r3a" data-i18n-label="mx.l1" data-label="Команда үлесі">Контент және анонс дайындау</div>
+          <div role="cell" data-i18n="mx.r3b" data-i18n-label="mx.l2" data-label="Әкімдікке сұраныс">Ресми БАҚ-тағы жарияланымдар</div>
+          <div role="cell" data-i18n="mx.r3c" data-i18n-label="mx.l3" data-label="Нәтиже" class="matrix__res">IT-мамандықтарды дәріптеу</div>
         </div>
         <div class="matrix__row" role="row" data-row>
-          <div role="rowheader"><span class="matrix__i">04</span>Стартапы и ИИ</div>
-          <div role="cell" data-label="Вклад команды">Менторство, консалтинг и обучение</div>
-          <div role="cell" data-label="Запрос к Акимату">Административная поддержка</div>
-          <div role="cell" data-label="Результат" class="matrix__res">Новые локальные проекты и кадры</div>
+          <div role="rowheader"><span class="matrix__i">04</span><span data-i18n="mx.r4">Стартаптар және ЖИ</span></div>
+          <div role="cell" data-i18n="mx.r4a" data-i18n-label="mx.l1" data-label="Команда үлесі">Тәлімгерлік, консалтинг және оқыту</div>
+          <div role="cell" data-i18n="mx.r4b" data-i18n-label="mx.l2" data-label="Әкімдікке сұраныс">Әкімшілік қолдау</div>
+          <div role="cell" data-i18n="mx.r4c" data-i18n-label="mx.l3" data-label="Нәтиже" class="matrix__res">Жаңа жергілікті жобалар мен кадрлар</div>
         </div>
       </div>
     </div>
@@ -326,13 +330,13 @@
           <circle cx="100" cy="100" r="88" class="ring__bg"/>
           <circle cx="100" cy="100" r="88" class="ring__fg" id="ringFg"/>
         </svg>
-        <div class="ring__label"><span class="ring__num"><span data-count="100">100</span>%</span><span>Развитие карьерного потенциала</span></div>
+        <div class="ring__label"><span class="ring__num"><span data-count="100">100</span>%</span><span data-i18n="impact.ring">Мансаптық әлеуетті дамыту</span></div>
       </div>
       <div>
-        <p class="tag">06 — Ожидаемый социальный эффект</p>
-        <h2 class="h2" data-reveal>Вклад в будущее<br><span class="grad-text">Акколя</span></h2>
-        <p class="muted" data-fade>Aqkol Hub станет трамплином для молодых специалистов: здесь они смогут пройти производственную практику, получить практический опыт и запустить свою профессиональную карьеру.</p>
-        <p class="muted" data-fade>Это укрепит статус Акколя как передового технологического центра и позволит удержать талантливые кадры в регионе.</p>
+        <p class="tag" data-i18n="impact.tag">06 — Күтілетін әлеуметтік әсер</p>
+        <h2 class="h2" data-reveal data-i18n-html="impact.title">Ақкөлдің<br><span class="grad-text">болашағына үлес</span></h2>
+        <p class="muted" data-fade data-i18n="impact.p1">Aqkol Hub жас мамандар үшін трамплин болады: мұнда олар өндірістік практикадан өтіп, практикалық тәжірибе алып, кәсіби мансабын бастай алады.</p>
+        <p class="muted" data-fade data-i18n="impact.p2">Бұл Ақкөлдің озық технологиялық орталық мәртебесін нығайтып, талантты кадрларды өңірде ұстап қалуға мүмкіндік береді.</p>
       </div>
     </div>
   </section>
@@ -342,32 +346,32 @@
     <div class="aurora aurora--soft" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap join__grid">
       <div>
-        <p class="tag">07 — Стань частью сообщества</p>
-        <h2 class="h2 join__title" data-reveal>Хочешь в IT?<br><span class="grad-text">Начни здесь.</span></h2>
-        <p class="muted" data-fade>Оставь заявку — расскажем о ближайших встречах, программах практик и стажировках. Ментором или партнером тоже можно стать здесь.</p>
+        <p class="tag" data-i18n="join.tag">07 — Қауымдастықтың бір бөлігі бол</p>
+        <h2 class="h2 join__title" data-reveal data-i18n-html="join.title">IT-ға келгің келе ме?<br><span class="grad-text">Осы жерден баста.</span></h2>
+        <p class="muted" data-fade data-i18n="join.lead">Өтінім қалдыр — алдағы кездесулер, практика және тағылымдама бағдарламалары туралы айтып береміз. Тәлімгер немесе серіктес те осы жерден бола аласың.</p>
         <a href="https://t.me/AkkolHub" class="tg-link magnetic" target="_blank" rel="noopener" data-fade>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>
-          <span>Новости в Telegram — @AkkolHub</span>
+          <span data-i18n="join.tg">Telegram жаңалықтары — @AkkolHub</span>
         </a>
       </div>
       <form class="form" id="joinForm" novalidate data-fade>
         <div class="field">
           <input type="text" id="fName" name="name" required autocomplete="name" placeholder=" ">
-          <label for="fName">Имя</label>
+          <label for="fName" data-i18n="form.name">Аты-жөн</label>
         </div>
         <div class="field">
           <input type="text" id="fContact" name="contact" required placeholder=" ">
-          <label for="fContact">Телефон или Telegram</label>
+          <label for="fContact" data-i18n="form.contact">Телефон немесе Telegram</label>
         </div>
         <fieldset class="roles">
-          <legend>Я хочу</legend>
-          <label><input type="radio" name="role" value="Пройти практику / стажировку" checked><span>Практика / стажировка</span></label>
-          <label><input type="radio" name="role" value="Учиться и участвовать в мероприятиях"><span>Учиться</span></label>
-          <label><input type="radio" name="role" value="Стать ментором"><span>Стать ментором</span></label>
-          <label><input type="radio" name="role" value="Стать партнером / работодателем"><span>Партнерство</span></label>
+          <legend data-i18n="form.want">Мен қалаймын</legend>
+          <label><input type="radio" name="role" value="practice" checked><span data-i18n="form.practice">Практика / тағылымдама</span></label>
+          <label><input type="radio" name="role" value="learn"><span data-i18n="form.learn">Оқу</span></label>
+          <label><input type="radio" name="role" value="mentor"><span data-i18n="form.mentor">Тәлімгер болу</span></label>
+          <label><input type="radio" name="role" value="partner"><span data-i18n="form.partner">Серіктестік</span></label>
         </fieldset>
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn btn--primary btn--full"><span class="btn__label">Отправить заявку</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="submit" class="btn btn--primary btn--full"><span class="btn__label" data-i18n="form.submit">Өтінім жіберу</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -378,18 +382,19 @@
 <footer class="footer">
   <div class="footer__big" aria-hidden="true">AQKOL HUB</div>
   <div class="wrap footer__row">
-    <span>IT-сообщество молодежи города Акколь</span>
+    <span data-i18n="foot.about">Ақкөл қаласы жастарының IT-қауымдастығы</span>
     <a href="https://t.me/AkkolHub" target="_blank" rel="noopener">Telegram ↗</a>
-    <a href="#hero" data-scroll>Наверх ↑</a>
+    <a href="#hero" data-scroll data-i18n="foot.up">Жоғары ↑</a>
     <span>© <span id="year">2026</span></span>
   </div>
-  <p class="wrap credits">Фото: <a href="https://commons.wikimedia.org/wiki/File:Hackathon_participants_20221112-3.jpg" target="_blank" rel="noopener">Ciell</a> (CC BY-SA 4.0),
+  <p class="wrap credits"><span data-i18n="foot.photo">Сурет:</span> <a href="https://commons.wikimedia.org/wiki/File:Hackathon_participants_20221112-3.jpg" target="_blank" rel="noopener">Ciell</a> (CC BY-SA 4.0),
     <a href="https://commons.wikimedia.org/wiki/File:The_Venture_Studios_Best_coworking_space_in_HSR_Layout.jpg" target="_blank" rel="noopener">TheVentureStudios</a> (CC BY-SA 4.0) — Wikimedia Commons.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

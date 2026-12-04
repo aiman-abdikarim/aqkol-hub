@@ -154,26 +154,29 @@
       if (bad) ok = false;
     });
     msg.classList.toggle('is-error', !ok);
-    if (!ok) { msg.textContent = 'Заполни имя и контакт, пожалуйста.'; return; }
+    if (!ok) { msg.textContent = window.I18N.t('form.invalid'); return; }
 
     const payload = Object.fromEntries(new FormData(form).entries());
+    const roleInput = form.querySelector('input[name="role"]:checked');
+    const roleLabel = roleInput && roleInput.closest('label').querySelector('span');
+    if (roleLabel) payload.role = roleLabel.textContent.trim();
     const name = String(payload.name).trim();
     submitBtn.disabled = true;
-    submitLabel.textContent = 'Отправляем…';
+    submitLabel.textContent = window.I18N.t('form.sending');
     msg.textContent = '';
     try {
       const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || res.status);
-      msg.textContent = `Спасибо, ${name}! Мы свяжемся с тобой в ближайшее время.`;
+      msg.textContent = window.I18N.t('form.thanks', { name });
       form.reset();
       if (motion) gsap.fromTo(form, { scale: 0.98 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, .5)' });
     } catch {
       msg.classList.add('is-error');
-      msg.textContent = 'Не удалось отправить заявку. Попробуй еще раз или напиши нам в Telegram.';
+      msg.textContent = window.I18N.t('form.error');
     } finally {
       submitBtn.disabled = false;
-      submitLabel.textContent = 'Отправить заявку';
+      submitLabel.textContent = window.I18N.t('form.submit');
     }
   });
 
@@ -189,9 +192,22 @@
   if (lenis) lenis.stop();
 
   // Split manifest into words
-  $$('[data-words]').forEach((el) => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
-  });
+  function splitManifest() {
+    $$('[data-words]').forEach((el) => {
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((word) => `<span class="w">${word}</span>`).join(' ');
+    });
+  }
+  splitManifest();
+  window.__resplitWords = () => {
+    splitManifest();
+    const previous = ScrollTrigger.getById('manifest-words');
+    if (previous) previous.kill();
+    gsap.to('.manifest__text .w', {
+      opacity: 1, stagger: 0.1, ease: 'none',
+      scrollTrigger: { id: 'manifest-words', trigger: '.manifest', start: 'top 70%', end: 'bottom 60%', scrub: true },
+    });
+    ScrollTrigger.refresh();
+  };
 
   // Initial hidden states (set before the loader leaves)
   gsap.set('.hero__title .line > span', { yPercent: 115 });
@@ -235,7 +251,7 @@
   /* ---- Manifest words light up ---- */
   gsap.to('.manifest__text .w', {
     opacity: 1, stagger: 0.1, ease: 'none',
-    scrollTrigger: { trigger: '.manifest', start: 'top 70%', end: 'bottom 60%', scrub: true },
+    scrollTrigger: { id: 'manifest-words', trigger: '.manifest', start: 'top 70%', end: 'bottom 60%', scrub: true },
   });
 
   /* ---- Headings reveal ---- */
