@@ -18,11 +18,36 @@
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  const scrollToTarget = (target) => {
-    const el = typeof target === 'string' ? $(target) : target;
+  const SLIDE_IDS = ['hero', 'manifest', 'about', 'goals', 'space', 'events', 'career', 'partners', 'impact', 'join'];
+  const DECK_NAV_OFFSET = -92;
+  const SLIDE_SCROLL = {
+    hero: { offset: 0 },
+    manifest: { selector: '.tag', offset: DECK_NAV_OFFSET },
+    about: { selector: '.head .tag', offset: DECK_NAV_OFFSET },
+    goals: { offset: -20 },
+    space: { offset: -12 },
+    events: { offset: -12 },
+    career: { selector: '.head .tag', offset: DECK_NAV_OFFSET },
+    partners: { selector: '.head .tag', offset: DECK_NAV_OFFSET },
+    impact: { offset: -20 },
+    join: { selector: '.join__tag', offset: DECK_NAV_OFFSET },
+  };
+
+  const scrollToSlide = (el) => {
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: el.id === 'hero' ? 0 : -10, duration: 1.6 });
-    else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    const slide = SLIDE_SCROLL[el.id] || { offset: -16 };
+    let target = el;
+    if (slide.selector) {
+      const focus = el.querySelector(slide.selector);
+      if (focus) target = focus;
+    }
+    const offset = slide.offset ?? -16;
+    const duration = reduced ? 0 : 1.35;
+    if (lenis) lenis.scrollTo(target, { offset, duration });
+    else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+  const scrollToTarget = (target) => {
+    scrollToSlide(typeof target === 'string' ? $(target) : target);
   };
   $$('[data-scroll]').forEach((a) =>
     a.addEventListener('click', (e) => {
@@ -33,6 +58,68 @@
       scrollToTarget(href);
     })
   );
+
+  /* ---------------- Presentation deck (prev / next section) ---------------- */
+  (function deckNav() {
+    const deck = $('#deckNav');
+    const back = $('#deckBack');
+    const next = $('#deckNext');
+    const currentEl = $('#deckCurrent');
+    const totalEl = $('#deckTotal');
+    const slides = SLIDE_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!deck || !back || !next || slides.length < 2) return;
+
+    const showDeck = () => deck.classList.add('deck-nav--ready');
+    if (totalEl) totalEl.textContent = String(slides.length);
+
+    let active = 0;
+    let locked = false;
+    let lockTimer = 0;
+
+    const updateUi = () => {
+      back.disabled = active === 0;
+      next.disabled = active === slides.length - 1;
+      if (currentEl) currentEl.textContent = String(active + 1);
+    };
+
+    const go = (index) => {
+      const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+      if (nextIndex === active && locked) return;
+      active = nextIndex;
+      updateUi();
+      locked = true;
+      clearTimeout(lockTimer);
+      scrollToSlide(slides[active]);
+      lockTimer = window.setTimeout(() => { locked = false; }, reduced ? 80 : 1450);
+    };
+
+    back.addEventListener('click', () => go(active - 1));
+    next.addEventListener('click', () => go(active + 1));
+
+    const ratios = new Map();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => ratios.set(entry.target, entry.intersectionRatio));
+      if (locked) return;
+      let bestIndex = active;
+      let bestRatio = 0;
+      slides.forEach((slide, index) => {
+        const ratio = ratios.get(slide) ?? 0;
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestIndex = index;
+        }
+      });
+      if (bestRatio > 0.22 && bestIndex !== active) {
+        active = bestIndex;
+        updateUi();
+      }
+    }, { threshold: [0, 0.12, 0.28, 0.45, 0.62, 0.8], rootMargin: '-10% 0px -40% 0px' });
+    slides.forEach((slide) => io.observe(slide));
+
+    updateUi();
+    if (!motion) showDeck();
+    else window.__showDeckNav = showDeck;
+  })();
 
   /* ---------------- Nav ---------------- */
   const nav = $('.nav');
@@ -65,13 +152,112 @@
     navAnchors.forEach((a) => { const s = $(a.getAttribute('href')); if (s) io.observe(s); });
   }
 
+  /* ---------------- Digit trail ---------------- */
+  const digitCanvas = $('#digitRain');
+  let digitRain = null;
+  let lastDigitAt = 0;
+  let lastDigitX = 0;
+  let lastDigitY = 0;
+  const canDigitRain = !reduced && digitCanvas && window.matchMedia('(hover: hover)').matches;
+
+  if (canDigitRain) {
+    const ctx = digitCanvas.getContext('2d');
+    const pool = [];
+    const digits = '0123456789';
+    const palette = ['94,240,255', '79,139,255', '162,107,255'];
+    const max = 90;
+    let width = 0;
+    let height = 0;
+
+    const resizeDigits = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      digitCanvas.width = Math.floor(width * dpr);
+      digitCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeDigits();
+    window.addEventListener('resize', resizeDigits);
+    root.classList.add('digit-rain-on');
+
+    digitRain = {
+      spawn(x, y, amount) {
+        for (let i = 0; i < amount; i++) {
+          if (pool.length >= max) pool.shift();
+          pool.push({
+            x: x + (Math.random() - 0.5) * 32,
+            y: y + (Math.random() - 0.5) * 18,
+            vx: (Math.random() - 0.5) * 0.85,
+            vy: 1.8 + Math.random() * 3.2,
+            char: digits[Math.random() * digits.length | 0],
+            life: 1,
+            decay: 0.008 + Math.random() * 0.012,
+            size: 12 + Math.random() * 14,
+            rgb: palette[Math.random() * palette.length | 0],
+            spin: (Math.random() - 0.5) * 0.05,
+          });
+        }
+      },
+    };
+
+    (function tickDigits() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = pool.length - 1; i >= 0; i--) {
+        const p = pool[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.99;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y > height + 48) {
+          pool.splice(i, 1);
+          continue;
+        }
+        const alpha = Math.min(1, p.life * 1.05);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.spin * (1 - p.life));
+        ctx.font = `600 ${p.size}px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = `rgba(${p.rgb}, ${alpha * 0.7})`;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = `rgba(${p.rgb}, ${alpha})`;
+        ctx.fillText(p.char, 0, 0);
+        ctx.restore();
+      }
+      requestAnimationFrame(tickDigits);
+    })();
+
+    const onDigitMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      const t = performance.now();
+      const dx = e.clientX - lastDigitX;
+      const dy = e.clientY - lastDigitY;
+      if (t - lastDigitAt < 55 && dx * dx + dy * dy < 144) return;
+      lastDigitAt = t;
+      lastDigitX = e.clientX;
+      lastDigitY = e.clientY;
+      if (Math.random() < 0.35) return;
+      digitRain.spawn(e.clientX, e.clientY, 1 + (Math.random() < 0.35 ? 1 : 0));
+    };
+    document.addEventListener('pointermove', onDigitMove, { passive: true, capture: true });
+    document.addEventListener('mousemove', onDigitMove, { passive: true, capture: true });
+  }
+
   /* ---------------- Cursor, magnetic, spotlight ---------------- */
   if (finePointer && !reduced) {
     const cursor = $('.cursor');
     const dot = $('.cursor__dot');
     const ring = $('.cursor__ring');
     let mx = -100, my = -100, rx = -100, ry = -100;
-    window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px)`; });
+
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px)`;
+    });
     (function loop() {
       rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
       ring.style.transform = `translate(${rx}px, ${ry}px)`;
@@ -140,46 +326,6 @@
     })();
   })();
 
-  /* ---------------- Form → /api/lead → Telegram ---------------- */
-  const form = $('#joinForm');
-  const msg = $('#formMsg');
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const submitLabel = submitBtn.querySelector('.btn__label');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    let ok = true;
-    form.querySelectorAll('[required]').forEach((input) => {
-      const bad = !input.value.trim();
-      input.classList.toggle('is-invalid', bad);
-      if (bad) ok = false;
-    });
-    msg.classList.toggle('is-error', !ok);
-    if (!ok) { msg.textContent = window.I18N.t('form.invalid'); return; }
-
-    const payload = Object.fromEntries(new FormData(form).entries());
-    const roleInput = form.querySelector('input[name="role"]:checked');
-    const roleLabel = roleInput && roleInput.closest('label').querySelector('span');
-    if (roleLabel) payload.role = roleLabel.textContent.trim();
-    const name = String(payload.name).trim();
-    submitBtn.disabled = true;
-    submitLabel.textContent = window.I18N.t('form.sending');
-    msg.textContent = '';
-    try {
-      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || res.status);
-      msg.textContent = window.I18N.t('form.thanks', { name });
-      form.reset();
-      if (motion) gsap.fromTo(form, { scale: 0.98 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, .5)' });
-    } catch {
-      msg.classList.add('is-error');
-      msg.textContent = window.I18N.t('form.error');
-    } finally {
-      submitBtn.disabled = false;
-      submitLabel.textContent = window.I18N.t('form.submit');
-    }
-  });
-
   /* ---------------- Without GSAP / reduced motion: show everything ---------------- */
   const loader = $('#loader');
   if (!motion) {
@@ -227,7 +373,12 @@
     .to('.hero [data-fade]', { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }, '<.25')
     .to('.hero .marquee', { yPercent: 0, duration: 1, ease: 'expo.out' }, '<.2')
     .from('.nav', { autoAlpha: 0, duration: 1, ease: 'power2.out' }, '<')
-    .add(() => { loader.remove(); lenis && lenis.start(); ScrollTrigger.refresh(); });
+    .add(() => {
+      loader.remove();
+      lenis && lenis.start();
+      ScrollTrigger.refresh();
+      window.__showDeckNav && window.__showDeckNav();
+    });
 
   gsap.to(counter, {
     v: 100, duration: 1.4, ease: 'power2.inOut',
