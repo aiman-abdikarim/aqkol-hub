@@ -409,18 +409,23 @@ html.digit-rain-on .digit-rain { display: block; }
 .join__title { margin-bottom: 22px; }
 .join__lead { margin: 0 auto 28px; max-width: 540px; }
 .join__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 34px; }
-.join__chip {
+.join__chips > .join__chip {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px; border-radius: 999px; border: 1px solid var(--stroke-2);
   font: 500 13px var(--f-mono); color: var(--muted); letter-spacing: .04em;
   transition: color .3s, border-color .3s, background .3s;
 }
+.join__chips > .join__chip > span {
+  padding: 0; border: none; border-radius: 0; background: none;
+  font: inherit; color: inherit; letter-spacing: inherit;
+}
+.join__chips > .join__chip > span:hover { background: none; color: inherit; }
 .join__chip-icon {
-  flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75;
-  stroke-linecap: round; stroke-linejoin: round; color: rgba(94, 240, 255, .75);
+  flex-shrink: 0; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round; color: rgba(94, 240, 255, .85);
   transition: color .3s;
 }
-.join__panel:hover .join__chip { border-color: rgba(94, 240, 255, .22); }
+.join__panel:hover .join__chips > .join__chip { border-color: rgba(94, 240, 255, .22); }
 .join__panel:hover .join__chip-icon { color: rgba(94, 240, 255, .95); }
 .join__orb {
   position: absolute; right: -8%; bottom: -28%; width: min(42vw, 280px); aspect-ratio: 1;
