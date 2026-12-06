@@ -59,6 +59,12 @@ p { margin: 0 0 1em; }
 }
 .muted { color: var(--muted); font-size: 18px; max-width: 560px; }
 .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-text.is-split { background: none; }
+.grad-text.is-split .char {
+  background: var(--grad); background-size: var(--grad-w, 100%) 100%; background-position: var(--grad-x, 0) 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hline-mask { padding-bottom: .1em; margin-bottom: -.1em; }
 .tag {
   display: inline-flex; align-items: center; gap: 10px;
   font: 500 13px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;

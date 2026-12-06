@@ -301,6 +301,7 @@
   }
 
   function paint(next) {
+    if (typeof window.__beforeLangPaint === 'function') window.__beforeLangPaint();
     lang = next === 'ru' ? 'ru' : 'kk';
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });

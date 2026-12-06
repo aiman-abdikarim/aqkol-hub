@@ -334,8 +334,88 @@
   }
 
   /* ================= GSAP animations ================= */
-  gsap.registerPlugin(ScrollTrigger);
+  const hasSplit = typeof window.SplitText !== 'undefined';
+  const hasScramble = typeof window.ScrambleTextPlugin !== 'undefined';
+  const hasDraw = typeof window.DrawSVGPlugin !== 'undefined';
+  const hasCustomEase = typeof window.CustomEase !== 'undefined';
+  gsap.registerPlugin(
+    ScrollTrigger,
+    ...[window.SplitText, window.ScrambleTextPlugin, window.DrawSVGPlugin, window.CustomEase].filter(Boolean)
+  );
+  if (hasCustomEase) CustomEase.create('hub', '0.16, 1, 0.3, 1');
+  const EASE_OUT = hasCustomEase ? 'hub' : 'expo.out';
+  const SCRAMBLE_CHARS = '01<>/{}#_';
   if (lenis) lenis.stop();
+
+  /** Tracks SplitText instances so they can be reverted before i18n rewrites the text. */
+  const splits = [];
+  const revealedHeadings = new WeakSet();
+
+  /**
+   * Gives every char of a split gradient word its own slice of the parent gradient,
+   * because background-clip:text breaks once chars become transformed inline-blocks.
+   */
+  function paintGradientChars(el, chars) {
+    el.classList.add('is-split');
+    const base = el.getBoundingClientRect();
+    el.style.setProperty('--grad-w', `${base.width}px`);
+    chars.forEach((char) => {
+      char.style.setProperty('--grad-x', `${base.left - char.getBoundingClientRect().left}px`);
+    });
+  }
+
+  /** Splits the hero title into chars and returns them (empty when SplitText is unavailable). */
+  function splitHeroTitle() {
+    if (!hasSplit) return [];
+    const chars = [];
+    $$('.hero__title [data-split]').forEach((el) => {
+      const split = SplitText.create(el, { type: 'chars', charsClass: 'char' });
+      splits.push(split);
+      if (el.classList.contains('grad-text')) paintGradientChars(el, split.chars);
+      chars.push(...split.chars);
+    });
+    return chars;
+  }
+
+  /** Masked line-by-line reveal for section headings; re-splits itself on resize. */
+  function splitHeadings() {
+    $$('[data-reveal]').forEach((el) => {
+      if (!hasSplit) {
+        gsap.from(el, {
+          y: 80, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: EASE_OUT,
+          scrollTrigger: { trigger: el, start: 'top 85%' },
+        });
+        return;
+      }
+      el.setAttribute('aria-label', el.innerText.replace(/\s+/g, ' ').trim());
+      const split = SplitText.create(el, {
+        type: 'lines',
+        mask: 'lines',
+        aria: 'none',
+        linesClass: 'hline',
+        autoSplit: true,
+        onSplit: (self) => {
+          if (revealedHeadings.has(el)) return undefined;
+          return gsap.from(self.lines, {
+            yPercent: 115, rotate: 2.5, transformOrigin: '0% 0%',
+            duration: 1.25, ease: EASE_OUT, stagger: 0.1,
+            onComplete: () => revealedHeadings.add(el),
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          });
+        },
+      });
+      splits.push(split);
+    });
+  }
+
+  /** Decodes mono labels from binary noise into the current-language text. */
+  function scramble(el, duration = 1.3) {
+    if (!hasScramble || !el) return;
+    gsap.to(el, {
+      duration, ease: 'none',
+      scrambleText: { text: el.textContent, chars: SCRAMBLE_CHARS, speed: 0.5, revealDelay: 0.2 },
+    });
+  }
 
   // Split manifest into words
   function splitManifest() {
@@ -344,6 +424,11 @@
     });
   }
   splitManifest();
+  const heroChars = splitHeroTitle();
+  window.__beforeLangPaint = () => {
+    gsap.killTweensOf('.tag, .tag span, .nav__links a');
+    splits.splice(0).forEach((split) => split.revert());
+  };
   window.__resplitWords = () => {
     splitManifest();
     const previous = ScrollTrigger.getById('manifest-words');
@@ -352,11 +437,15 @@
       opacity: 1, stagger: 0.1, ease: 'none',
       scrollTrigger: { id: 'manifest-words', trigger: '.manifest', start: 'top 70%', end: 'bottom 60%', scrub: true },
     });
+    const chars = splitHeroTitle();
+    gsap.from(chars, { yPercent: 115, rotate: 10, transformOrigin: '0% 100%', duration: 0.9, ease: EASE_OUT, stagger: 0.025 });
+    splitHeadings();
     ScrollTrigger.refresh();
   };
 
   // Initial hidden states (set before the loader leaves)
-  gsap.set('.hero__title .line > span', { yPercent: 115 });
+  if (heroChars.length) gsap.set(heroChars, { yPercent: 115, rotate: 12, transformOrigin: '0% 100%' });
+  else gsap.set('.hero__title .line > span', { yPercent: 115 });
   gsap.set('.hero__tag, [data-fade]', { autoAlpha: 0, y: 30 });
   gsap.set('.hero .marquee', { yPercent: 100 });
 
@@ -368,8 +457,11 @@
   const intro = gsap.timeline({ paused: true });
   intro
     .to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' })
-    .to('.hero__title .line > span', { yPercent: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09 }, '-=.45')
+    .to(heroChars.length ? heroChars : '.hero__title .line > span', {
+      yPercent: 0, rotate: 0, duration: 1.3, ease: EASE_OUT, stagger: heroChars.length ? 0.035 : 0.09,
+    }, '-=.45')
     .to('.hero__tag', { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out' }, '<.1')
+    .add(() => scramble($('[data-i18n="hero.tag"]'), 1.4), '<')
     .to('.hero [data-fade]', { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }, '<.25')
     .to('.hero .marquee', { yPercent: 0, duration: 1, ease: 'expo.out' }, '<.2')
     .from('.nav', { autoAlpha: 0, duration: 1, ease: 'power2.out' }, '<')
@@ -387,7 +479,10 @@
       count.textContent = String(v).padStart(2, '0');
       bar.style.width = v + '%';
     },
-    onComplete: () => fontsReady.then(() => intro.play()),
+    onComplete: () => fontsReady.then(() => {
+      repaintGradientChars();
+      intro.play();
+    }),
   });
 
   /* ---- Hero parallax out ---- */
@@ -406,23 +501,33 @@
   });
 
   /* ---- Headings reveal ---- */
-  $$('[data-reveal]').forEach((el) => {
-    gsap.from(el, {
-      y: 80, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.out',
-      scrollTrigger: { trigger: el, start: 'top 85%' },
-    });
-  });
+  splitHeadings();
   $$('[data-fade]').forEach((el) => {
     if (el.closest('.hero')) return;
     gsap.to(el, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  /* ---- Labels decode ---- */
+  $$('.tag').forEach((el) => {
+    if (el.classList.contains('hero__tag')) return;
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => scramble(el) });
   });
 
   /* ---- Cards ---- */
   gsap.set('[data-card]', { autoAlpha: 0, y: 80, scale: 0.96 });
   ScrollTrigger.batch('[data-card]', {
     start: 'top 90%',
-    onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1, overwrite: true }),
+    onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, ease: EASE_OUT, stagger: 0.1, overwrite: 'auto' }),
   });
+
+  setupIconDrawing();
+  setupJoinChips();
+  setupScrollVelocity();
+  if (finePointer) {
+    setupCardTilt();
+    setupHeroCharHover();
+    setupNavScramble();
+  }
 
   /* ---- Image parallax ---- */
   $$('[data-parallax]').forEach((img) => {
@@ -507,4 +612,118 @@
   gsap.to('.footer__big', { backgroundSize: '100% 100%', ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  /** Line icons draw themselves when they scroll in and redraw when their card is hovered. */
+  function setupIconDrawing() {
+    if (!hasDraw) return;
+    const STROKE_SHAPES = 'path, circle, line, polyline, rect';
+    $$('.icon-badge svg, .goal__art, .join__chip-icon').forEach((svg) => {
+      const shapes = $$(STROKE_SHAPES, svg).filter((shape) => getComputedStyle(shape).stroke !== 'none');
+      if (!shapes.length) return;
+      gsap.set(shapes, { drawSVG: '0%' });
+      ScrollTrigger.create({
+        trigger: svg, start: 'top 90%', once: true,
+        onEnter: () => gsap.to(shapes, { drawSVG: '100%', duration: 1.6, delay: 0.3, ease: 'power2.inOut', stagger: 0.12 }),
+      });
+      const card = svg.closest('[data-card]');
+      if (!card || !finePointer || !svg.closest('.icon-badge')) return;
+      card.addEventListener('pointerenter', () => {
+        if (gsap.isTweening(shapes[0])) return;
+        gsap.fromTo(shapes, { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', duration: 0.9, ease: 'power3.out', stagger: 0.06 });
+      });
+    });
+  }
+
+  function setupJoinChips() {
+    if (!$('.join__chip')) return;
+    gsap.from('.join__chip', {
+      autoAlpha: 0, y: 24, scale: 0.8, duration: 0.9, ease: 'back.out(2)', stagger: 0.08,
+      scrollTrigger: { trigger: '.join__chips', start: 'top 92%' },
+    });
+  }
+
+  /**
+   * Media skews with Lenis scroll velocity and the hero marquee speeds up / reverses with it.
+   * Event cards live in the horizontal track, so they lean on X instead of Y.
+   */
+  function setupScrollVelocity() {
+    if (!lenis) return;
+    const MAX_SKEW = 4;
+    const SKEW_PER_VELOCITY = 0.18;
+    const MARQUEE_BOOST = 0.12;
+    const MARQUEE_MAX_BOOST = 4;
+    const MARQUEE_DIRECTION_THRESHOLD = 0.5;
+    const MARQUEE_RATE_EPSILON = 0.02;
+    const QUICK = { duration: 0.6, ease: 'power3.out' };
+    const skewY = $$('.bento__photo, #careerMedia');
+    const skewX = $$('.event');
+    const toSkewY = skewY.length ? gsap.quickTo(skewY, 'skewY', QUICK) : null;
+    const toSkewX = skewX.length ? gsap.quickTo(skewX, 'skewX', QUICK) : null;
+    const marqueeTrack = $('.marquee__track');
+    const marquee = marqueeTrack && marqueeTrack.getAnimations ? marqueeTrack.getAnimations()[0] : null;
+    let direction = 1;
+    let lastRate = 1;
+
+    gsap.ticker.add(() => {
+      const velocity = lenis.velocity || 0;
+      const skew = gsap.utils.clamp(-MAX_SKEW, MAX_SKEW, velocity * SKEW_PER_VELOCITY);
+      if (toSkewY) toSkewY(skew);
+      if (toSkewX) toSkewX(-skew);
+      if (!marquee) return;
+      if (Math.abs(velocity) > MARQUEE_DIRECTION_THRESHOLD) direction = velocity > 0 ? 1 : -1;
+      const rate = direction * (1 + Math.min(Math.abs(velocity) * MARQUEE_BOOST, MARQUEE_MAX_BOOST));
+      if (Math.abs(rate - lastRate) < MARQUEE_RATE_EPSILON) return;
+      marquee.playbackRate = rate;
+      lastRate = rate;
+    });
+  }
+
+  /** Glass cards tilt in 3D toward the pointer. */
+  function setupCardTilt() {
+    const MAX_TILT = 7;
+    const PERSPECTIVE = 1100;
+    const QUICK = { duration: 0.7, ease: 'power3.out' };
+    $$('.glass.spot').forEach((card) => {
+      gsap.set(card, { transformPerspective: PERSPECTIVE });
+      const toRotateX = gsap.quickTo(card, 'rotationX', QUICK);
+      const toRotateY = gsap.quickTo(card, 'rotationY', QUICK);
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        toRotateY(px * MAX_TILT * 2);
+        toRotateX(-py * MAX_TILT * 2);
+      });
+      card.addEventListener('pointerleave', () => {
+        toRotateX(0);
+        toRotateY(0);
+      });
+    });
+  }
+
+  /** Hero letters hop when the pointer passes over them; delegated so it survives re-splits. */
+  function setupHeroCharHover() {
+    const title = $('.hero__title');
+    if (!title || !hasSplit) return;
+    title.addEventListener('pointerover', (e) => {
+      const char = e.target.closest('.char');
+      if (!char || gsap.isTweening(char)) return;
+      gsap.to(char, { yPercent: -22, rotate: -6, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 1 });
+    });
+    window.addEventListener('resize', repaintGradientChars);
+  }
+
+  function repaintGradientChars() {
+    $$('.hero__title .grad-text.is-split').forEach((el) => paintGradientChars(el, $$('.char', el)));
+  }
+
+  function setupNavScramble() {
+    if (!hasScramble) return;
+    $$('.nav__links a').forEach((link) => {
+      link.addEventListener('pointerenter', () => {
+        if (gsap.isTweening(link)) return;
+        gsap.to(link, { duration: 0.6, scrambleText: { text: link.textContent, chars: SCRAMBLE_CHARS, speed: 1 } });
+      });
+    });
+  }
 })();
